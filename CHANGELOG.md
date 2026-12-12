@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (0.4.1)
+
+- Add side-by-side synthetic audit reports to the bilingual onboarding path.
+- Explain why exit code 0 reports a completed audit, not an all-clear.
+- Verify that both published report previews match the runnable quickstart.
+
 ## 0.4.0 - 2026-08-20
 
 - Add schema-1.1 optional `construction_events` and `mapped_loads` contract
