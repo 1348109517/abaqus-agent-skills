@@ -31,6 +31,12 @@ Before opening a pull request, use the [pull-request template](.github/pull_requ
 and complete its clean-room and validation checkboxes. The [issue forms](.github/ISSUE_TEMPLATE/)
 provide separate routes for bugs, skill proposals, and synthetic examples.
 
+The maintainer-approved README image in
+[docs/images/tunnel-mesh-case.png](docs/images/tunnel-mesh-case.png) is a
+display-only exception. It contains no model input deck or results and is not
+a fixture or a suggestion to submit private screenshots. The release checks
+permit only this PNG path and require metadata-free image chunks.
+
 ## Synthetic examples
 
 New contracts should use invented identifiers and values, document their

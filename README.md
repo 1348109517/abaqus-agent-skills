@@ -7,6 +7,13 @@ audit Abaqus automation. The collection focuses on traceable inputs, stable
 naming, diagnosis-first debugging, and an explicit boundary between a solver
 run and engineering validation.
 
+## Example from a real workflow
+
+![Abaqus finite-element mesh of layered ground, an excavation, and two tunnel cross-sections](docs/images/tunnel-mesh-case.png)
+
+This project-owned image illustrates the type of model the workflows are intended
+for. It is not an input to the synthetic examples below or an audit result.
+
 ## See the result first
 
 | Synthetic example | What the report shows |

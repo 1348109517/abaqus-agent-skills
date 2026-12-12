@@ -311,11 +311,33 @@ class RepositoryContractTests(unittest.TestCase):
             self.assertNotIn(link, paths)
             self.assertTrue(all(not path.is_symlink() for path in paths))
 
-    def test_no_large_or_binary_release_files(self):
+    def test_release_size_and_binary_policy(self):
+        allowed_figure = ROOT / "docs" / "images" / "tunnel-mesh-case.png"
+        self.assertTrue(allowed_figure.is_file(), "missing approved README figure")
         for path in release_files():
             self.assertLessEqual(path.stat().st_size, 1024 * 1024, f"file exceeds 1 MiB: {path}")
-            sample = path.read_bytes()[:4096]
-            self.assertNotIn(b"\x00", sample, f"binary file: {path}")
+            if path != allowed_figure:
+                self.assertNotIn(b"\x00", path.read_bytes()[:4096], f"binary file: {path}")
+
+    def test_approved_readme_figure_is_png_without_metadata_chunks(self):
+        path = ROOT / "docs" / "images" / "tunnel-mesh-case.png"
+        data = path.read_bytes()
+        self.assertTrue(data.startswith(b"\x89PNG\r\n\x1a\n"))
+        offset = 8
+        types = []
+        while offset + 12 <= len(data):
+            size = int.from_bytes(data[offset:offset + 4], "big")
+            kind = data[offset + 4:offset + 8]
+            self.assertIn(kind, {b"IHDR", b"PLTE", b"tRNS", b"bKGD", b"IDAT", b"IEND"})
+            self.assertLessEqual(offset + size + 12, len(data))
+            types.append(kind)
+            offset += size + 12
+            if kind == b"IEND":
+                break
+        self.assertEqual(offset, len(data))
+        self.assertEqual(types[0], b"IHDR")
+        self.assertIn(b"IDAT", types)
+        self.assertEqual(types[-1], b"IEND")
 
     def test_public_compatibility_contract_is_documented(self):
         compatibility = ROOT / "docs" / "compatibility.md"
