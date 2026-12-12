@@ -6,6 +6,16 @@
 skills。项目强调输入可追溯、命名一致、先诊断后修改，以及明确区分“求解器完成”和
 “工程结论成立”。
 
+## 先看报告
+
+| 合成示例 | 报告说明 |
+|---|---|
+| [完整契约](docs/sample-reports/complete.md) | 10 项静态检查通过，没有待复核项。 |
+| [荷载区域改名](docs/sample-reports/naming-drift.md) | `C-REF-001` 标出 `loads.Gravity.region` 引用了契约中不存在的区域。 |
+
+两个命令都会返回状态码 0，表示报告成功生成。是否有待复核项，要看
+`report.json` 中的 `summary.REVIEW_REQUIRED`。即使没有待复核项，也不表示已运行求解器或验证模型物理正确性。
+
 ## 三分钟快速开始
 
 可运行演示只使用 Python 标准库。它检查一份小型、完全合成的隧道—土体模型契约，
@@ -39,9 +49,9 @@ python scripts/run_demo.py --scenario mapped-load-gap
 
 schema 1.1 的 `complete` 场景有 10 项静态检查通过，包含施工阶段和映射荷载溯源检查；
 `naming-drift` 报告未解析的区域引用；
-`evidence-overreach` 报告跳过求解器证据或物理审查的工程声明。后两个仍是已完成的
-静态审计；`staged-conflict` 和 `mapped-load-gap` 展示新增 finding。所有场景虽然包含
-`REVIEW_REQUIRED`，仍会以状态码 0 结束。
+`evidence-overreach` 报告跳过求解器证据或物理审查的工程声明；
+`staged-conflict` 和 `mapped-load-gap` 分别展示施工阶段冲突和映射荷载溯源缺项。
+这些演示完成并写出报告后返回状态码 0；其中 `complete` 没有待复核项，其他四个示例包含预设的待复核项。
 
 如需预览技能安装而不复制文件：
 

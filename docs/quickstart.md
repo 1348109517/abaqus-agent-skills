@@ -3,6 +3,11 @@
 This is the three-minute path from a clean clone to a reproducible, static
 review report. It uses Python 3.10 or newer and the standard library only.
 
+Preview the [complete](sample-reports/complete.md) and
+[naming-drift](sample-reports/naming-drift.md) Markdown reports before cloning.
+Both examples return 0 when report generation succeeds; check
+`summary.REVIEW_REQUIRED` in the JSON report to distinguish the outcomes.
+
 ## 1. Clone and run the complete scenario
 
 ```bash

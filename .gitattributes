@@ -1,0 +1,3 @@
+# These public reports include a SHA-256 of the exact input bytes.
+examples/synthetic-tunnel-review/complete/model-contract.json text eol=lf
+examples/synthetic-tunnel-review/naming-drift/model-contract.json text eol=lf

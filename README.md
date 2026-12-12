@@ -7,6 +7,17 @@ audit Abaqus automation. The collection focuses on traceable inputs, stable
 naming, diagnosis-first debugging, and an explicit boundary between a solver
 run and engineering validation.
 
+## See the result first
+
+| Synthetic example | What the report shows |
+|---|---|
+| [Complete contract](docs/sample-reports/complete.md) | 10 static checks passed; none require review. |
+| [Renamed load region](docs/sample-reports/naming-drift.md) | `C-REF-001` flags the unresolved reference at `loads.Gravity.region`. |
+
+Both commands exit with status 0 because they wrote reports. Read
+`summary.REVIEW_REQUIRED` in `report.json` to tell whether a finding needs review.
+Even the complete report is not evidence of a solver run or physical validation.
+
 ## Three-minute quickstart
 
 The runnable demo uses only the Python standard library. It reviews a small,
